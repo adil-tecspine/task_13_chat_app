@@ -4,5 +4,7 @@ All rights are reserved for this project.
  */
 class StringsResource {
   StringsResource._();
-  // static const strWelcomeBack = 'Welcome Back!';
- }
+
+  static const strContacts = 'Contacts';
+  static const strChats = 'Chats';
+}

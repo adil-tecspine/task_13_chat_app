@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+lib/common/widgets/chat_screen_example.dart
+.gitignore
+
+lib/common/widgets/bottom_navigation_example_screen.dart

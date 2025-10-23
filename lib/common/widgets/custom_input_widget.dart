@@ -4,11 +4,6 @@ import '../utils/CustomColors.dart';
 import '../utils/app_text.dart';
 import '../utils/dimens.dart';
 
-/*
-This File is Created by Faizan Saeed on 5/1/2025
-All rights are reserved for this project.
- */
-
 class CustomInputWidget extends StatefulWidget {
   final TextEditingController? controller;
   final String? hintText;

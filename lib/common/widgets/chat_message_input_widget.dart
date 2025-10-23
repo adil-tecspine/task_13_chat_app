@@ -1,9 +1,9 @@
+import 'package:base_project_flutter_getx/common/utils/CustomColors.dart';
+import 'package:base_project_flutter_getx/common/utils/dimens.dart';
 import 'package:base_project_flutter_getx/common/utils/string_path.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../utils/CustomColors.dart';
-import '../utils/dimens.dart';
 import 'custom_input_widget.dart';
 
 class ChatMessageInputWidget extends StatefulWidget {
@@ -16,7 +16,7 @@ class ChatMessageInputWidget extends StatefulWidget {
     super.key,
     this.controller,
     this.onSendMessage,
-    this.hintText = 'Aa',
+    this.hintText = 'Message',
     this.focusNode,
   });
 
@@ -66,7 +66,7 @@ class _ChatMessageInputWidgetState extends State<ChatMessageInputWidget> {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
+            blurRadius: Dimens.d10,
             offset: const Offset(0, -2),
           ),
         ],

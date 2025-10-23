@@ -9,4 +9,7 @@ class StringsResource {
   static const strChats = 'Chats';
   static const strOnline = 'Online';
   static const strOffline = 'Offline';
+  static const strSeeAll = 'See All';
+  static const strRead = 'Read';
+  static const strNotRead = 'Not Read';
 }

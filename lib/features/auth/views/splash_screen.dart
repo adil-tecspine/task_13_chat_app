@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:base_project_flutter_getx/common/widgets/custom_input_widget.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -35,9 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  'Hello, Welcome to TecSpine!',
-                ),
+                CustomInputWidget(),
                 // Image.asset(StringPath.pathLogoImage, height: 150, width: 150,),
                 // const Text(StringsResource.strInteracton,
                 //   style: TextStyle(

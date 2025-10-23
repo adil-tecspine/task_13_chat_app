@@ -1,9 +1,9 @@
+import 'package:base_project_flutter_getx/common/routes/app_routes.dart';
+import 'package:base_project_flutter_getx/common/routes/route_names.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 
 import 'common/dependency_initializer/auth_shared_binding_initializer.dart';
-import 'common/routes/app_routes.dart';
-import 'common/routes/route_names.dart';
 
 /*
 This File is Created by Faizan Saeed on 5/1/2025 on 2:00 pm

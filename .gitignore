@@ -47,3 +47,5 @@ lib/common/widgets/chat_screen_example.dart
 .gitignore
 
 lib/common/widgets/bottom_navigation_example_screen.dart
+lib/common/widgets/app_bar_example_screen.dart
+lib/common/widgets/button_example_screen.dart

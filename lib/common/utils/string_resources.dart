@@ -7,4 +7,6 @@ class StringsResource {
 
   static const strContacts = 'Contacts';
   static const strChats = 'Chats';
+  static const strOnline = 'Online';
+  static const strOffline = 'Offline';
 }

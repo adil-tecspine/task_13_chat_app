@@ -3,6 +3,9 @@ class StringPath {
   static const String _iconsDir = 'assets/icons/';
   static const String _illustrationsDir = 'assets/illustrations/';
 
+  // Logo
+  static const String pathLogo = '${_iconsDir}logo.svg';
+
   // Icons
   static const String pathBackspace = '${_iconsDir}backspace.svg';
   static const String pathCheckBig = '${_iconsDir}check_big.svg';

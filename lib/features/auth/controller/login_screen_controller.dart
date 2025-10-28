@@ -8,7 +8,8 @@ class LoginScreenController extends GetxController {
 
   final Rx<RxStatus> status = RxStatus.empty().obs;
 
-  LoginScreenController() : authRepository = AuthRepository();
+  LoginScreenController({AuthRepository? authRepository})
+      : authRepository = authRepository ?? AuthRepository();
 
   // login with google
   void loginWithGoogle() async {

@@ -23,10 +23,6 @@ class LoginScreenController extends GetxController {
         Get.snackbar(StringsResource.strError, StringsResource.strUserIsNull);
         return;
       } else {
-        status.value = RxStatus.success();
-        Get.snackbar(
-            StringsResource.strSuccess, StringsResource.strLoginSuccessful);
-
         // we need to check if the user is registered or not in the firestore
         final isUserRegistered =
             await authRepository.isUserRegistered(user.uid);
@@ -38,6 +34,10 @@ class LoginScreenController extends GetxController {
         else {
           Get.offNamed(RouteNames.registrationScreen);
         }
+
+        status.value = RxStatus.success();
+        Get.snackbar(
+            StringsResource.strSuccess, StringsResource.strLoginSuccessful);
       }
     } catch (e) {
       Get.back();

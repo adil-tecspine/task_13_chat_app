@@ -27,20 +27,17 @@ class LoginScreenController extends GetxController {
         Get.snackbar(
             StringsResource.strSuccess, StringsResource.strLoginSuccessful);
 
-        // We need to check the firestore for the user info if the user info exists then that means user has already registered
-        // if not then we need to take the user to the registration screen to complete the profile
-        Get.offNamed(RouteNames.homeScreen);
-        // final userMetaExists = await userMetaRepository.userMetaExists(
-        //   user.uid,
-        // );
-        // if (userMetaExists) {
-        //   Get.offNamed(RouteNames.home);
-        // } else {
-        //   Get.offNamed(
-        //     RouteNames.register,
-        //     arguments: [user, LoginType.google],
-        //   );
-        // }
+        // we need to check if the user is registered or not in the firestore
+        final isUserRegistered =
+            await authRepository.isUserRegistered(user.uid);
+        // if registered then move the user to the home screen
+        if (isUserRegistered) {
+          Get.offNamed(RouteNames.homeScreen);
+        }
+        // if not then move the user to the registration screen
+        else {
+          Get.offNamed(RouteNames.registrationScreen);
+        }
       }
     } catch (e) {
       Get.back();

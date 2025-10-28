@@ -15,7 +15,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final LoginScreenController controller = Get.put(LoginScreenController());
+    final LoginScreenController controller = Get.find<LoginScreenController>();
 
     return Scaffold(
       backgroundColor: CustomColors.neutralWhite,

@@ -17,7 +17,7 @@ class RegistrationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Initialize the GetX controller
-    final controller = Get.put(RegistrationController());
+    final controller = Get.find<RegistrationController>();
 
     return Scaffold(
       backgroundColor: CustomColors.neutralWhite,

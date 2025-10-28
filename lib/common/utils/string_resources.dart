@@ -8,6 +8,10 @@ class StringsResource {
   static const strSeeAll = 'See All';
   static const strRead = 'Read';
   static const strNotRead = 'Not Read';
+  static const strSearch = 'Search';
+  static const strLastSeenYesterday = 'Last seen yesterday';
+  static const strLastSeenHoursAgo = 'Last seen %s hours ago';
+  static const strLastSeenMinutesAgo = 'Last seen %s minutes ago';
 
   static const strLoggingIn = 'Logging In';
   static const strUserIsNull = 'User is null';

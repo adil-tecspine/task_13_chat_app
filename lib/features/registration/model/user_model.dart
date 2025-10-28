@@ -11,14 +11,21 @@ class UserModel {
   });
 
   /// Converts the user model to a map for Firestore insertion
-  /// Includes default values for imageUrl, online status, and timestamp
+  /// Includes default values for imageUrl (randomly), online status, and timestamp
   Map<String, dynamic> toMap() {
-    return {
+    final map = {
       'name': name,
       'email': email,
-      'imageUrl': 'https://picsum.photos/200',
       'online': true,
       'timestamp': FieldValue.serverTimestamp(),
     };
+
+    // Randomly include imageUrl (50% chance)
+    if (DateTime.now().millisecondsSinceEpoch % 2 == 0) {
+      final randomImageId = DateTime.now().millisecondsSinceEpoch % 50 + 1;
+      map['imageUrl'] = 'https://i.pravatar.cc/300?img=$randomImageId';
+    }
+
+    return map;
   }
 }

@@ -1,7 +1,3 @@
-/*
-This File is Created by Faizan Saeed on 5/1/2025
-All rights are reserved for this project.
- */
 class StringPath {
   StringPath._();
   static const String _iconsDir = 'assets/icons/';
@@ -46,6 +42,6 @@ class StringPath {
   static const String pathUser = '${_iconsDir}user.svg';
 
   // Illustrations
-  static const String pathIllustrationEmptyChat =
+  static const String pathIllustrationLoginScreen =
       '${_illustrationsDir}Illustration.svg';
 }

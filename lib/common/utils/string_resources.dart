@@ -1,7 +1,3 @@
-/*
-This File is Created by Faizan Saeed on 5/1/2025
-All rights are reserved for this project.
- */
 class StringsResource {
   StringsResource._();
 
@@ -12,4 +8,16 @@ class StringsResource {
   static const strSeeAll = 'See All';
   static const strRead = 'Read';
   static const strNotRead = 'Not Read';
+
+  static const strLoggingIn = 'Logging In';
+  static const strUserIsNull = 'User is null';
+  static const strError = 'Error';
+  static const strSuccess = 'Success';
+  static const strLoginSuccessful = 'Login successful';
+
+  // Login Screen
+  static const strLoginHeading =
+      'Connect easily with family and friends over countries';
+  static const strTermsPrivacyPolicy = 'Terms & Privacy Policy';
+  static const strStartWithGoogle = 'Start with Google';
 }

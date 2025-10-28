@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 
 import '../../../common/utils/CustomColors.dart';
 import '../../../common/utils/app_text.dart';
@@ -7,12 +8,15 @@ import '../../../common/utils/dimens.dart';
 import '../../../common/utils/string_path.dart';
 import '../../../common/utils/string_resources.dart';
 import '../../../common/widgets/custom_button_widget.dart';
+import '../controller/login_screen_controller.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final LoginScreenController controller = Get.put(LoginScreenController());
+
     return Scaffold(
       backgroundColor: CustomColors.neutralWhite,
       body: SafeArea(
@@ -52,12 +56,13 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: Dimens.d18),
               // Start with Google Button
-              CustomButtonWidget(
-                text: StringsResource.strStartWithGoogle,
-                type: ButtonType.primary,
-                onTap: () {
-                  // TODO: Implement Google Sign In
-                },
+              Obx(
+                () => CustomButtonWidget(
+                  text: StringsResource.strStartWithGoogle,
+                  type: ButtonType.primary,
+                  isLoading: controller.status.value.isLoading,
+                  onTap: controller.loginWithGoogle,
+                ),
               ),
               const SizedBox(height: Dimens.d24),
             ],

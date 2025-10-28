@@ -64,12 +64,14 @@ class _ChatBubbleState extends State<ChatBubble> {
     final Color bubbleColor = isCurrentUser
         ? CustomColors.brandColorDefault
         : CustomColors.neutralOffWhite;
+
     final BorderRadius bubbleRadius = BorderRadius.only(
       topLeft: const Radius.circular(Dimens.d16),
       topRight: const Radius.circular(Dimens.d16),
       bottomLeft: Radius.circular(isCurrentUser ? Dimens.d16 : Dimens.d4),
       bottomRight: Radius.circular(isCurrentUser ? Dimens.d4 : Dimens.d16),
     );
+
     final localeName = Localizations.localeOf(context).toString();
     final String formattedTime =
         DateFormat('HH.mm', localeName).format(widget.timestamp.toLocal());
@@ -97,6 +99,7 @@ class _ChatBubbleState extends State<ChatBubble> {
                 builder: (context, constraints) {
                   final double contentWidth =
                       constraints.maxWidth - bubblePadding.horizontal;
+
                   final TextPainter collapsedPainter = TextPainter(
                     text: TextSpan(
                       text: widget.message,
@@ -105,6 +108,7 @@ class _ChatBubbleState extends State<ChatBubble> {
                     maxLines: widget.collapsedMaxLines,
                     textDirection: Directionality.of(context),
                   )..layout(maxWidth: contentWidth);
+
                   final bool isOverflowing = collapsedPainter.didExceedMaxLines;
 
                   return Container(

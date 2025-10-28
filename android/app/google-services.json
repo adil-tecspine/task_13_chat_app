@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "291919757905",
+    "project_id": "fir-tecspine",
+    "storage_bucket": "fir-tecspine.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291919757905:android:070399bbb0742da4a46e70",
+        "android_client_info": {
+          "package_name": "com.flutter_base_project_getx.app.base_project_flutter_getx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291919757905-giv9o54g2sbbpllh6aslp8rhsnh69ok5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBMJ52m6qBKv9LxkW0H_oRQK4iZtCrx5kg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291919757905-giv9o54g2sbbpllh6aslp8rhsnh69ok5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "291919757905-3t6161fe67lashd1svgr5eb43fot5s6j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.adistudio.task5FirebaseAuthFirestore"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

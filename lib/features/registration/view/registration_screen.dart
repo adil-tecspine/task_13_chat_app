@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 
 import '../../../common/utils/CustomColors.dart';
 import '../../../common/utils/dimens.dart';
@@ -8,36 +9,16 @@ import '../../../common/utils/string_resources.dart';
 import '../../../common/widgets/custom_app_bar.dart';
 import '../../../common/widgets/custom_button_widget.dart';
 import '../../../common/widgets/custom_input_widget.dart';
+import '../controller/registration_controller.dart';
 
-class RegistrationScreen extends StatefulWidget {
+class RegistrationScreen extends StatelessWidget {
   const RegistrationScreen({super.key});
 
   @override
-  State<RegistrationScreen> createState() => _RegistrationScreenState();
-}
-
-class _RegistrationScreenState extends State<RegistrationScreen> {
-  final TextEditingController _firstNameController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-
-  @override
-  void dispose() {
-    _firstNameController.dispose();
-    _emailController.dispose();
-    super.dispose();
-  }
-
-  void _handleSave() {
-    // TODO: Implement save functionality
-    final firstName = _firstNameController.text;
-    final email = _emailController.text;
-
-    debugPrint('First Name: $firstName');
-    debugPrint('Email: $email');
-  }
-
-  @override
   Widget build(BuildContext context) {
+    // Initialize the GetX controller
+    final controller = Get.put(RegistrationController());
+
     return Scaffold(
       backgroundColor: CustomColors.neutralWhite,
       body: SafeArea(
@@ -70,7 +51,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                             // First Name Input
                             CustomInputWidget(
-                              controller: _firstNameController,
+                              controller: controller.firstNameController,
                               hintText: StringsResource.strFirstNameRequired,
                               keyboardType: TextInputType.name,
                               textInputAction: TextInputAction.next,
@@ -80,11 +61,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                             // Email Input
                             CustomInputWidget(
-                              controller: _emailController,
+                              controller: controller.emailController,
                               hintText: StringsResource.strEmailRequired,
                               keyboardType: TextInputType.emailAddress,
                               textInputAction: TextInputAction.done,
-                              onSubmitted: (_) => _handleSave(),
+                              onSubmitted: (_) => controller.saveUserData(),
                             ),
 
                             const SizedBox(height: Dimens.d32),
@@ -93,12 +74,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       ),
                     ),
 
-                    // Save Button
-                    CustomButtonWidget(
-                      text: StringsResource.strSave,
-                      type: ButtonType.primary,
-                      onTap: _handleSave,
-                    ),
+                    // Save Button with loading state
+                    Obx(() => CustomButtonWidget(
+                          text: StringsResource.strSave,
+                          type: ButtonType.primary,
+                          isLoading: controller.isLoading.value,
+                          onTap: controller.saveUserData,
+                        )),
 
                     const SizedBox(height: Dimens.d24),
                   ],

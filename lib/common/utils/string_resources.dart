@@ -20,4 +20,10 @@ class StringsResource {
       'Connect easily with family and friends over countries';
   static const strTermsPrivacyPolicy = 'Terms & Privacy Policy';
   static const strStartWithGoogle = 'Start with Google';
+
+  // Registration Screen
+  static const strYourProfile = 'Your Profile';
+  static const strFirstNameRequired = 'First Name (Required)';
+  static const strEmailRequired = 'Email (Required)';
+  static const strSave = 'Save';
 }

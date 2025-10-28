@@ -1,5 +1,4 @@
-import 'package:base_project_flutter_getx/common/routes/app_routes.dart';
-import 'package:base_project_flutter_getx/common/routes/route_names.dart';
+import 'package:base_project_flutter_getx/features/registration/view/registration_screen.dart';
 import 'package:base_project_flutter_getx/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -25,8 +24,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      getPages: AppRoutes.appRoutes(),
-      initialRoute: RouteNames.splashScreen,
+      // getPages: AppRoutes.appRoutes(),
+      // initialRoute: RouteNames.splashScreen,
+      home: const RegistrationScreen(),
       theme: ThemeData(fontFamily: 'Mulish'),
     );
   }

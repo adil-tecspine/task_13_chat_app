@@ -57,6 +57,7 @@ class Dimens {
   static const double d80 = 80;
   static const double d85 = 85;
   static const double d90 = 90;
+  static const double d96 = 96;
   static const double d100 = 100;
   static const double d110 = 110;
   static const double d150 = 150;

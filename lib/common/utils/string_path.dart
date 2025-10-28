@@ -5,6 +5,7 @@ All rights are reserved for this project.
 class StringPath {
   StringPath._();
   static const String _iconsDir = 'assets/icons/';
+  static const String _illustrationsDir = 'assets/illustrations/';
 
   // Icons
   static const String pathBackspace = '${_iconsDir}backspace.svg';
@@ -43,4 +44,8 @@ class StringPath {
   static const String pathShow = '${_iconsDir}show.svg';
   static const String pathSun = '${_iconsDir}sun.svg';
   static const String pathUser = '${_iconsDir}user.svg';
+
+  // Illustrations
+  static const String pathIllustrationEmptyChat =
+      '${_illustrationsDir}Illustration.svg';
 }

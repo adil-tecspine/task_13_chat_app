@@ -1,4 +1,5 @@
-import 'package:base_project_flutter_getx/common/widgets/bottom_navigation_example_screen.dart';
+import 'package:base_project_flutter_getx/common/routes/app_routes.dart';
+import 'package:base_project_flutter_getx/common/routes/route_names.dart';
 import 'package:base_project_flutter_getx/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -20,15 +21,13 @@ void main() async {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      // getPages: AppRoutes.appRoutes(),
-      // initialRoute: RouteNames.splashScreen,
+      getPages: AppRoutes.appRoutes(),
+      initialRoute: RouteNames.loginScreen,
       theme: ThemeData(fontFamily: 'Mulish'),
-      home: const BottomNavigationExampleScreen(),
     );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../../network/data_manager/data_manager.dart';
-import '../../controller/login_controller.dart';
+import '../../controller/login_screen_controller.dart';
 
 /*
 This File is Created by Faizan Saeed on 5/1/2025

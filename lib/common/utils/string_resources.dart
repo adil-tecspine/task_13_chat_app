@@ -18,6 +18,10 @@ class StringsResource {
   static const strStartConversation = 'Start a conversation';
   static const strToday = 'Today';
   static const strYesterday = 'Yesterday';
+  static const strNoChatsYet = 'No chats yet';
+  static const strStartChatting = 'Start chatting with your contacts';
+  static const strNoChatsFound = 'No chats found';
+  static const strTryDifferentSearch = 'Try a different search term';
 
   static const strLoggingIn = 'Logging In';
   static const strUserIsNull = 'User is null';

@@ -27,6 +27,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       getPages: AppRoutes.appRoutes(),
       initialRoute: RouteNames.splashScreen,
+      // home: const AppBarExampleScreen(),
       theme: ThemeData(fontFamily: 'Mulish'),
     );
   }

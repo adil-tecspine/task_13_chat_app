@@ -33,8 +33,11 @@ class SingleUserChatScreen extends StatelessWidget {
       backgroundColor: CustomColors.neutralOffWhite,
       appBar: CustomAppBar(
         title: contact.name,
-        leading: IconButton(
-          icon: SizedBox(
+        leading: GestureDetector(
+          onTap: () {
+            Navigator.pop(context);
+          },
+          child: SizedBox(
             width: Dimens.d24,
             height: Dimens.d24,
             child: SvgPicture.asset(
@@ -45,9 +48,6 @@ class SingleUserChatScreen extends StatelessWidget {
               ),
             ),
           ),
-          onPressed: () {
-            Get.back();
-          },
         ),
       ),
       body: Obx(() {

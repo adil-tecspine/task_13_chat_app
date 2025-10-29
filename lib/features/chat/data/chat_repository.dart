@@ -1,5 +1,7 @@
+import 'package:base_project_flutter_getx/features/chat/models/chat_list_item.dart';
 import 'package:base_project_flutter_getx/features/chat/models/chat_room.dart';
 import 'package:base_project_flutter_getx/features/chat/models/message.dart';
+import 'package:base_project_flutter_getx/features/contacts/model/contact.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// Repository for managing chat data in Firestore
@@ -133,5 +135,57 @@ class ChatRepository {
         .map((snapshot) {
       return snapshot.docs.map((doc) => ChatRoom.fromFirestore(doc)).toList();
     });
+  }
+
+  /// Get chat list items for a user (combines chat room data with contact data)
+  Stream<List<ChatListItem>> getChatListItemsStream(String userId) {
+    return getChatRoomsStream(userId).asyncMap((chatRooms) async {
+      final chatListItems = <ChatListItem>[];
+
+      for (var chatRoom in chatRooms) {
+        // Get the other participant's ID
+        final otherUserId = chatRoom.participants.firstWhere(
+          (id) => id != userId,
+          orElse: () => '',
+        );
+
+        if (otherUserId.isEmpty) continue;
+
+        // Get contact info from users collection
+        final userDoc =
+            await _firestore.collection('users').doc(otherUserId).get();
+
+        if (!userDoc.exists) continue;
+
+        final contact = Contact.fromFirestore(userDoc);
+
+        // Get unread message count
+        final unreadCount = await _getUnreadMessageCount(chatRoom.id, userId);
+
+        chatListItems.add(
+          ChatListItem(
+            contact: contact,
+            lastMessage: chatRoom.lastMessage,
+            lastMessageTimestamp: chatRoom.lastMessageTimestamp,
+            unreadCount: unreadCount,
+          ),
+        );
+      }
+
+      return chatListItems;
+    });
+  }
+
+  /// Get count of unread messages for a user in a chat room
+  Future<int> _getUnreadMessageCount(String chatRoomId, String userId) async {
+    final unreadMessages = await _firestore
+        .collection('chats')
+        .doc(chatRoomId)
+        .collection('messages')
+        .where('receiverId', isEqualTo: userId)
+        .where('read', isEqualTo: false)
+        .get();
+
+    return unreadMessages.docs.length;
   }
 }

@@ -1,3 +1,4 @@
+import 'package:base_project_flutter_getx/features/chat/controller/chats_controller.dart';
 import 'package:base_project_flutter_getx/features/contacts/controller/contacts_controller.dart';
 import 'package:base_project_flutter_getx/features/home/controller/home_screen_controller.dart';
 import 'package:get/get.dart';
@@ -13,6 +14,10 @@ class HomeScreenBinding extends Bindings {
 
     if (!Get.isRegistered<ContactsController>()) {
       Get.lazyPut<ContactsController>(() => ContactsController());
+    }
+
+    if (!Get.isRegistered<ChatsController>()) {
+      Get.lazyPut<ChatsController>(() => ChatsController());
     }
   }
 }

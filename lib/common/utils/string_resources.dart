@@ -12,6 +12,12 @@ class StringsResource {
   static const strLastSeenYesterday = 'Last seen yesterday';
   static const strLastSeenHoursAgo = 'Last seen %s hours ago';
   static const strLastSeenMinutesAgo = 'Last seen %s minutes ago';
+  static const strMessage = 'Message';
+  static const strTypeAMessage = 'Type a message...';
+  static const strNoMessagesYet = 'No messages yet';
+  static const strStartConversation = 'Start a conversation';
+  static const strToday = 'Today';
+  static const strYesterday = 'Yesterday';
 
   static const strLoggingIn = 'Logging In';
   static const strUserIsNull = 'User is null';

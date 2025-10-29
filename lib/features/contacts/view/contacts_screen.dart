@@ -7,6 +7,7 @@ import 'package:base_project_flutter_getx/common/widgets/contact_list_tile_widge
 import 'package:base_project_flutter_getx/common/widgets/custom_app_bar.dart';
 import 'package:base_project_flutter_getx/common/widgets/custom_divider_widget.dart';
 import 'package:base_project_flutter_getx/common/widgets/custom_input_widget.dart';
+import 'package:base_project_flutter_getx/features/chat/presentation/single_user_chat_screen.dart';
 import 'package:base_project_flutter_getx/features/contacts/controller/contacts_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -139,7 +140,8 @@ class ContactsScreen extends StatelessWidget {
                       isOnline: contact.online,
                       isContactListTile: true,
                       onTap: () {
-                        // Handle contact tap (e.g., navigate to chat)
+                        // Navigate to chat screen
+                        Get.to(() => SingleUserChatScreen(contact: contact));
                       },
                     );
                   },

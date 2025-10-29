@@ -18,6 +18,7 @@ class UserModel {
       'email': email,
       'online': true,
       'timestamp': FieldValue.serverTimestamp(),
+      'lastSeen': FieldValue.serverTimestamp(),
     };
 
     // Randomly include imageUrl (50% chance)

@@ -1,3 +1,4 @@
+import 'package:base_project_flutter_getx/common/services/presence_service.dart';
 import 'package:base_project_flutter_getx/features/auth/models/app_user.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -6,18 +7,23 @@ import 'package:google_sign_in/google_sign_in.dart';
 class AuthRepository {
   final FirebaseAuth _auth;
   final GoogleSignIn _googleSignIn;
+  final PresenceService _presenceService;
 
-  AuthRepository._internal(this._auth, this._googleSignIn);
+  AuthRepository._internal(
+      this._auth, this._googleSignIn, this._presenceService);
 
   static final AuthRepository instance = AuthRepository._internal(
     FirebaseAuth.instance,
     GoogleSignIn.instance,
+    PresenceService(),
   );
 
   factory AuthRepository() => instance;
 
   // logout
-  Future<void> signOut() {
+  Future<void> signOut() async {
+    // Set user offline before signing out
+    await _presenceService.setUserOffline();
     return _auth.signOut();
   }
 

@@ -1,13 +1,18 @@
 import 'package:base_project_flutter_getx/common/routes/route_names.dart';
+import 'package:base_project_flutter_getx/common/services/presence_service.dart';
 import 'package:base_project_flutter_getx/features/auth/data/auth_repository.dart';
 import 'package:base_project_flutter_getx/features/auth/models/app_user.dart';
 import 'package:get/get.dart';
 
 class SplashScreenController extends GetxController {
   final AuthRepository _authRepository;
+  final PresenceService _presenceService;
 
-  SplashScreenController({AuthRepository? authRepository})
-      : _authRepository = authRepository ?? AuthRepository();
+  SplashScreenController({
+    AuthRepository? authRepository,
+    PresenceService? presenceService,
+  })  : _authRepository = authRepository ?? AuthRepository(),
+        _presenceService = presenceService ?? PresenceService();
 
   @override
   void onInit() {
@@ -20,7 +25,9 @@ class SplashScreenController extends GetxController {
     Future.delayed(const Duration(seconds: 2), () async {
       final currentUser = _authRepository.currentUser;
       if (currentUser != null) {
-        // User is authenticated, then we need to check if the user is registered
+        // User is authenticated, set them online
+        await _presenceService.setUserOnline();
+        // Then check if the user is registered
         handleAuthenticatedUser(currentUser);
       } else {
         // User is not authenticated, navigate to login screen

@@ -7,6 +7,7 @@ class Contact extends Equatable {
   final String? imageUrl;
   final bool online;
   final DateTime timestamp;
+  final DateTime? lastSeen;
 
   const Contact({
     required this.id,
@@ -14,6 +15,7 @@ class Contact extends Equatable {
     this.imageUrl,
     required this.online,
     required this.timestamp,
+    this.lastSeen,
   });
 
   // Factory constructor to create Contact from Firestore document
@@ -24,7 +26,8 @@ class Contact extends Equatable {
       name: data['name'] ?? '',
       imageUrl: data['imageUrl'],
       online: data['online'] ?? false,
-      timestamp: _parseTimestamp(data['timestamp']),
+      timestamp: _parseTimestamp(data['timestamp']) ?? DateTime.now(),
+      lastSeen: _parseTimestamp(data['lastSeen']),
     );
   }
 
@@ -35,7 +38,8 @@ class Contact extends Equatable {
       name: json['name'] ?? '',
       imageUrl: json['imageUrl'],
       online: json['online'] ?? false,
-      timestamp: _parseTimestamp(json['timestamp']),
+      timestamp: _parseTimestamp(json['timestamp']) ?? DateTime.now(),
+      lastSeen: _parseTimestamp(json['lastSeen']),
     );
   }
 
@@ -46,19 +50,20 @@ class Contact extends Equatable {
       'imageUrl': imageUrl,
       'online': online,
       'timestamp': Timestamp.fromDate(timestamp),
+      'lastSeen': lastSeen != null ? Timestamp.fromDate(lastSeen!) : null,
     };
   }
 
   // Helper method to parse timestamp from various formats
-  static DateTime _parseTimestamp(dynamic timestamp) {
+  static DateTime? _parseTimestamp(dynamic timestamp) {
     if (timestamp == null) {
-      return DateTime.now();
+      return null;
     } else if (timestamp is Timestamp) {
       return timestamp.toDate();
     } else if (timestamp is DateTime) {
       return timestamp;
     } else {
-      return DateTime.now();
+      return null;
     }
   }
 
@@ -69,6 +74,7 @@ class Contact extends Equatable {
     String? imageUrl,
     bool? online,
     DateTime? timestamp,
+    DateTime? lastSeen,
   }) {
     return Contact(
       id: id ?? this.id,
@@ -76,12 +82,13 @@ class Contact extends Equatable {
       imageUrl: imageUrl ?? this.imageUrl,
       online: online ?? this.online,
       timestamp: timestamp ?? this.timestamp,
+      lastSeen: lastSeen ?? this.lastSeen,
     );
   }
 
   @override
   String toString() {
-    return 'Contact(id: $id, name: $name, imageUrl: $imageUrl, online: $online, timestamp: $timestamp)';
+    return 'Contact(id: $id, name: $name, imageUrl: $imageUrl, online: $online, timestamp: $timestamp, lastSeen: $lastSeen)';
   }
 
   @override
@@ -92,7 +99,8 @@ class Contact extends Equatable {
         other.name == name &&
         other.imageUrl == imageUrl &&
         other.online == online &&
-        other.timestamp == timestamp;
+        other.timestamp == timestamp &&
+        other.lastSeen == lastSeen;
   }
 
   @override
@@ -101,7 +109,8 @@ class Contact extends Equatable {
         name.hashCode ^
         imageUrl.hashCode ^
         online.hashCode ^
-        timestamp.hashCode;
+        timestamp.hashCode ^
+        lastSeen.hashCode;
   }
 
   @override
@@ -112,6 +121,7 @@ class Contact extends Equatable {
       imageUrl,
       online,
       timestamp,
+      lastSeen,
     ];
   }
 }

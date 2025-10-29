@@ -112,6 +112,7 @@ class SingleUserChatScreen extends StatelessWidget {
                 }
 
                 return ListView.builder(
+                  reverse: true,
                   padding: const EdgeInsets.only(
                     top: Dimens.d16,
                     bottom: Dimens.d16,
@@ -119,11 +120,13 @@ class SingleUserChatScreen extends StatelessWidget {
                   itemCount:
                       messagesList.length + _countDateDividers(messagesList),
                   itemBuilder: (context, index) {
-                    // Build list with date dividers
+                    // Build list with date dividers (reversed)
+                    final totalItems = messagesList.length + _countDateDividers(messagesList);
+                    final reversedIndex = totalItems - 1 - index;
                     return _buildMessageWithDivider(
                       context,
                       messagesList,
-                      index,
+                      reversedIndex,
                       controller,
                     );
                   },

@@ -1,15 +1,17 @@
-import 'package:base_project_flutter_getx/features/contacts/data/contacts_repository.dart';
 import 'package:base_project_flutter_getx/features/contacts/model/contact.dart';
+import 'package:base_project_flutter_getx/network/service/comet_chat_service.dart';
 import 'package:get/get.dart';
 
 class ContactsController extends GetxController {
-  final ContactsRepository _contactsRepository;
+  final CometChatService _cometChatService;
   final status = RxStatus.empty().obs;
   final contacts = <Contact>[].obs;
   final filteredContacts = <Contact>[].obs;
   final searchQuery = ''.obs;
 
-  ContactsController() : _contactsRepository = ContactsRepository();
+  ContactsController({
+    CometChatService? cometChatService,
+  }) : _cometChatService = cometChatService ?? Get.find<CometChatService>();
 
   @override
   void onInit() {
@@ -17,11 +19,19 @@ class ContactsController extends GetxController {
     loadContacts();
   }
 
-  // Load the contacts/users from repo
+  // Load the contacts/users from CometChat
   Future<void> loadContacts() async {
     try {
       status.value = RxStatus.loading();
-      final fetchedContacts = await _contactsRepository.fetchContacts();
+
+      // Fetch users from CometChat instead of Firestore
+      final cometChatUsers = await _cometChatService.fetchUsers(limit: 50);
+
+      // Convert CometChat Users to Contact models
+      final fetchedContacts = cometChatUsers
+          .map((user) => Contact.fromCometChatUser(user))
+          .toList();
+
       if (fetchedContacts.isEmpty) {
         status.value = RxStatus.empty();
       } else {

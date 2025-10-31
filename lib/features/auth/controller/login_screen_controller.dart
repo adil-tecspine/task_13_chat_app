@@ -1,9 +1,10 @@
+import 'dart:developer';
+
 import 'package:base_project_flutter_getx/common/routes/route_names.dart';
 import 'package:base_project_flutter_getx/common/services/presence_service.dart';
 import 'package:base_project_flutter_getx/common/utils/string_resources.dart';
 import 'package:base_project_flutter_getx/features/auth/data/auth_repository.dart';
 import 'package:base_project_flutter_getx/network/service/comet_chat_service.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 class LoginScreenController extends GetxController {
@@ -39,13 +40,13 @@ class LoginScreenController extends GetxController {
 
         // If user is registered (returning user)
         if (isUserRegistered) {
-          debugPrint('✅ User is registered - Attempting CometChat login');
+          log('✅ User is registered - Attempting CometChat login');
 
           // Try to login to CometChat (user should already exist in CometChat from registration)
           final cometChatUser = await _cometChatService.loginWithUID(user.uid);
 
           if (cometChatUser != null) {
-            debugPrint('✅ CometChat login successful');
+            log('✅ CometChat login successful');
             // Set user online after successful CometChat login
             await _presenceService.setUserOnline();
 
@@ -56,7 +57,7 @@ class LoginScreenController extends GetxController {
             Get.snackbar(
                 StringsResource.strSuccess, StringsResource.strLoginSuccessful);
           } else {
-            debugPrint('❌ CometChat login failed');
+            log('❌ CometChat login failed');
             status.value = RxStatus.error('Failed to connect to chat service');
             Get.snackbar(
               StringsResource.strError,
@@ -66,8 +67,7 @@ class LoginScreenController extends GetxController {
         }
         // If user is not registered (first time user)
         else {
-          debugPrint(
-              '📝 User not registered - Navigating to registration screen');
+          log('📝 User not registered - Navigating to registration screen');
           // Set user online in Firestore
           await _presenceService.setUserOnline();
 

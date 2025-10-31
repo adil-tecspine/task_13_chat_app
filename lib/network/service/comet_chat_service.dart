@@ -106,4 +106,35 @@ class CometChatService {
       return null;
     }
   }
+
+  /// Fetch users from CometChat
+  /// Returns a list of CometChat Users, excluding the current logged in user
+  /// [limit] - Number of users to fetch (default: 50)
+  Future<List<User>> fetchUsers({int limit = 50}) async {
+    try {
+      final usersRequest = (UsersRequestBuilder()..limit = limit).build();
+
+      final users = await usersRequest.fetchNext(
+        onSuccess: (List<User> users) {
+          log("✅ Fetched ${users.length} users from CometChat");
+        },
+        onError: (CometChatException e) {
+          log("❌ Failed to fetch users from CometChat: ${e.message}");
+        },
+      );
+
+      // Get current logged in user to exclude from the list
+      final loggedInUser = await getLoggedInUser();
+
+      // Filter out the current user from the list
+      if (loggedInUser != null) {
+        return users.where((user) => user.uid != loggedInUser.uid).toList();
+      }
+
+      return users;
+    } catch (e) {
+      log("❌ Error fetching users from CometChat: $e");
+      return [];
+    }
+  }
 }

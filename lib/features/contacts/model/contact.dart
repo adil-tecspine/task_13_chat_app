@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cometchat_sdk/cometchat_sdk.dart' as cometchat;
 import 'package:equatable/equatable.dart';
 
 class Contact extends Equatable {
@@ -40,6 +41,25 @@ class Contact extends Equatable {
       online: json['online'] ?? false,
       timestamp: _parseTimestamp(json['timestamp']) ?? DateTime.now(),
       lastSeen: _parseTimestamp(json['lastSeen']),
+    );
+  }
+
+  // Factory constructor from CometChat User
+  factory Contact.fromCometChatUser(cometchat.User user) {
+    // CometChat's lastActiveAt is already a DateTime
+    DateTime? lastSeenDate = user.lastActiveAt;
+
+    // Determine online status based on CometChat's status
+    // CometChat uses 'online' and 'offline' strings for status
+    final isOnline = user.status?.toLowerCase() == 'online';
+
+    return Contact(
+      id: user.uid,
+      name: user.name,
+      imageUrl: user.avatar,
+      online: isOnline,
+      timestamp: DateTime.now(), // Use current time as registration timestamp
+      lastSeen: lastSeenDate,
     );
   }
 

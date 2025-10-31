@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:base_project_flutter_getx/common/services/presence_service.dart';
 import 'package:base_project_flutter_getx/network/service/comet_chat_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -76,8 +78,6 @@ class RegistrationController extends GetxController {
         'Error',
         'Please enter a valid email',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red.shade100,
-        colorText: Colors.red.shade900,
       );
       return;
     }
@@ -103,12 +103,12 @@ class RegistrationController extends GetxController {
       );
 
       // Step 1: Save to Firestore
-      debugPrint('📝 Saving user to Firestore...');
+      log('📝 Saving user to Firestore...');
       await _repository.addUserToFirestore(user);
-      debugPrint('✅ User saved to Firestore successfully');
+      log('✅ User saved to Firestore successfully');
 
       // Step 2: Create user in CometChat using Firebase UID
-      debugPrint('👤 Creating user in CometChat...');
+      log('👤 Creating user in CometChat...');
       final userMap = user.toMap();
       final avatar = userMap['imageUrl'] as String?;
 
@@ -121,17 +121,17 @@ class RegistrationController extends GetxController {
       if (cometChatUser == null) {
         throw Exception('Failed to create user in CometChat');
       }
-      debugPrint('✅ User created in CometChat successfully');
+      log('✅ User created in CometChat successfully');
 
       // Step 3: Login to CometChat
-      debugPrint('🔐 Logging into CometChat...');
+      log('🔐 Logging into CometChat...');
       final loggedInUser =
           await _cometChatService.loginWithUID(currentUser.uid);
 
       if (loggedInUser == null) {
         throw Exception('Failed to login to CometChat');
       }
-      debugPrint('✅ Logged into CometChat successfully');
+      log('✅ Logged into CometChat successfully');
 
       // Step 4: Set user online in Firestore
       await _presenceService.setUserOnline();
@@ -146,17 +146,15 @@ class RegistrationController extends GetxController {
       );
 
       // Step 5: Navigate to home screen
-      debugPrint('🏠 Navigating to home screen');
+      log('🏠 Navigating to home screen');
       Get.offAllNamed(RouteNames.homeScreen);
     } catch (e) {
-      debugPrint('❌ Registration error: $e');
+      log('❌ Registration error: $e');
       // Show error message
       Get.snackbar(
         'Error',
         'Failed to complete registration: ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red.shade100,
-        colorText: Colors.red.shade900,
       );
     } finally {
       isLoading.value = false;

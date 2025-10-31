@@ -52,7 +52,13 @@ class ChatController extends GetxController {
           status.value = RxStatus.success();
 
           // Mark messages as read when viewing the chat
-          _markMessagesAsRead();
+          final hasUnreadFromContact = messagesList.any(
+            (message) => !message.read && message.senderId == contact.id,
+          );
+
+          if (hasUnreadFromContact) {
+            _markMessagesAsRead();
+          }
         },
         onError: (error) {
           status.value = RxStatus.error(error.toString());

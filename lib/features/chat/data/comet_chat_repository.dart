@@ -21,6 +21,9 @@ class CometChatRepository with MessageListener {
 
   // Store messages by receiver ID (for one-on-one chats)
   final Map<String, List<BaseMessage>> _messageCache = {};
+  final Map<String, bool> _isMarkingRead = {};
+
+  String? _currentUserId;
 
   CometChatRepository({
     CometChatService? cometChatService,
@@ -222,6 +225,18 @@ class CometChatRepository with MessageListener {
     }
   }
 
+  Future<String?> _ensureCurrentUserId() async {
+    if (_currentUserId != null) {
+      return _currentUserId;
+    }
+
+    final user = await _cometChatService.getLoggedInUser();
+    if (user != null) {
+      _currentUserId = user.uid;
+    }
+    return _currentUserId;
+  }
+
   /// Send a text message to a user
   /// [receiverUid] - The UID of the receiver
   /// [messageText] - The text content of the message
@@ -283,21 +298,69 @@ class CometChatRepository with MessageListener {
   /// Mark messages as read in CometChat
   Future<void> _markCometChatMessagesAsRead(String otherUserId) async {
     try {
-      // Get the last message ID
-      if (_messageCache[otherUserId]?.isNotEmpty ?? false) {
-        final lastMessage = _messageCache[otherUserId]!.last;
-        CometChat.markAsRead(
-          lastMessage,
-          onSuccess: (dynamic success) {
-            log("✅ Marked messages as read for: $otherUserId");
-          },
-          onError: (CometChatException e) {
-            log("❌ Error in markAsRead: ${e.message}");
-          },
-        );
+      final currentUserId = await _ensureCurrentUserId();
+      if (currentUserId == null) {
+        log("❌ Unable to mark messages read: no logged-in user");
+        return;
       }
+
+      final conversationMessages = _messageCache[otherUserId];
+      if (conversationMessages == null || conversationMessages.isEmpty) {
+        return;
+      }
+
+      final bool hasUnread = conversationMessages.any((message) {
+        final senderId = message.sender?.uid;
+        final isIncomingMessage = senderId != null && senderId == otherUserId;
+        final isForCurrentUser = message.receiverUid == currentUserId;
+        return isIncomingMessage && isForCurrentUser && message.readAt == null;
+      });
+
+      if (!hasUnread) {
+        return;
+      }
+
+      if (_isMarkingRead[otherUserId] == true) {
+        return;
+      }
+
+      _isMarkingRead[otherUserId] = true;
+
+      BaseMessage? lastUnread;
+      for (final message in conversationMessages.reversed) {
+        final senderId = message.sender?.uid;
+        final isIncomingMessage = senderId != null && senderId == otherUserId;
+        final isForCurrentUser = message.receiverUid == currentUserId;
+        if (isIncomingMessage && isForCurrentUser) {
+          lastUnread = message;
+          break;
+        }
+      }
+
+      if (lastUnread == null) {
+        _isMarkingRead.remove(otherUserId);
+        return;
+      }
+
+      final completer = Completer<void>();
+
+      CometChat.markAsRead(
+        lastUnread,
+        onSuccess: (dynamic success) {
+          log("✅ Marked messages as read for: $otherUserId");
+          completer.complete();
+        },
+        onError: (CometChatException e) {
+          log("❌ Error in markAsRead: ${e.message}");
+          completer.complete();
+        },
+      );
+
+      await completer.future;
     } catch (e) {
       log("❌ Error in markAsRead: $e");
+    } finally {
+      _isMarkingRead.remove(otherUserId);
     }
   }
 
@@ -415,7 +478,11 @@ class CometChatRepository with MessageListener {
 
   /// Get the current logged-in user
   Future<User?> getLoggedInUser() async {
-    return await _cometChatService.getLoggedInUser();
+    final user = await _cometChatService.getLoggedInUser();
+    if (user != null) {
+      _currentUserId = user.uid;
+    }
+    return user;
   }
 
   /// Dispose resources
@@ -426,6 +493,8 @@ class CometChatRepository with MessageListener {
     }
     _messageControllers.clear();
     _messageCache.clear();
+    _isMarkingRead.clear();
+    _currentUserId = null;
 
     // Remove message listener
     CometChat.removeMessageListener(_listenerID);

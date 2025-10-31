@@ -68,7 +68,6 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       debugShowCheckedModeBanner: false,
       getPages: AppRoutes.appRoutes(),
       initialRoute: RouteNames.splashScreen,
-      // home: const AppBarExampleScreen(),
       theme: ThemeData(fontFamily: 'Mulish'),
     );
   }

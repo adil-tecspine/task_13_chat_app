@@ -104,21 +104,35 @@ class ChatsScreen extends StatelessWidget {
 
                 if (chatsList.isEmpty &&
                     controller.searchQuery.value.isNotEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                  return RefreshIndicator(
+                    onRefresh: controller.refreshChats,
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Dimens.d24,
+                        vertical: Dimens.d0,
+                      ),
                       children: [
-                        Text(
-                          StringsResource.strNoChatsFound,
-                          style: AppText.subheading1.copyWith(
-                            color: CustomColors.neutralDisabled,
-                          ),
-                        ),
-                        const SizedBox(height: Dimens.d8),
-                        Text(
-                          StringsResource.strTryDifferentSearch,
-                          style: AppText.bodyText2.copyWith(
-                            color: CustomColors.neutralBody,
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.4,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                StringsResource.strNoChatsFound,
+                                style: AppText.subheading1.copyWith(
+                                  color: CustomColors.neutralDisabled,
+                                ),
+                              ),
+                              const SizedBox(height: Dimens.d8),
+                              Text(
+                                StringsResource.strTryDifferentSearch,
+                                style: AppText.bodyText2.copyWith(
+                                  color: CustomColors.neutralBody,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -126,27 +140,31 @@ class ChatsScreen extends StatelessWidget {
                   );
                 }
 
-                return ListView.separated(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Dimens.d24,
-                    vertical: Dimens.d0,
+                return RefreshIndicator(
+                  onRefresh: controller.refreshChats,
+                  child: ListView.separated(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Dimens.d24,
+                      vertical: Dimens.d0,
+                    ),
+                    itemCount: chatsList.length,
+                    separatorBuilder: (context, index) {
+                      return const SizedBox(height: Dimens.d16);
+                    },
+                    itemBuilder: (context, index) {
+                      final chatItem = chatsList[index];
+                      return ChatListTileWidget(
+                        chatItem: chatItem,
+                        onTap: () {
+                          // Navigate to chat screen
+                          Get.to(() => SingleUserChatScreen(
+                                contact: chatItem.contact,
+                              ));
+                        },
+                      );
+                    },
                   ),
-                  itemCount: chatsList.length,
-                  separatorBuilder: (context, index) {
-                    return const SizedBox(height: Dimens.d16);
-                  },
-                  itemBuilder: (context, index) {
-                    final chatItem = chatsList[index];
-                    return ChatListTileWidget(
-                      chatItem: chatItem,
-                      onTap: () {
-                        // Navigate to chat screen
-                        Get.to(() => SingleUserChatScreen(
-                              contact: chatItem.contact,
-                            ));
-                      },
-                    );
-                  },
                 );
               }),
             ),

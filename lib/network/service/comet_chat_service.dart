@@ -72,4 +72,38 @@ class CometChatService {
       return false;
     }
   }
+
+  /// Create a new user in CometChat
+  /// Returns the created User on success, null on failure
+  /// [uid] - Unique identifier (typically Firebase Auth UID)
+  /// [name] - Display name for the user
+  /// [avatar] - Optional avatar URL
+  Future<User?> createUser({
+    required String uid,
+    required String name,
+    String? avatar,
+  }) async {
+    try {
+      final user = User(
+        uid: uid,
+        name: name,
+        avatar: avatar,
+      );
+
+      final createdUser = await CometChat.createUser(
+        user,
+        ConstantResource.AUTH_KEY,
+        onSuccess: (User user) {
+          log("✅ CometChat User created successfully: ${user.name} (${user.uid})");
+        },
+        onError: (CometChatException e) {
+          log("❌ CometChat User creation failed with exception: ${e.message}");
+        },
+      );
+      return createdUser;
+    } catch (e) {
+      log("❌ Error during CometChat user creation: $e");
+      return null;
+    }
+  }
 }

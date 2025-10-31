@@ -137,4 +137,51 @@ class CometChatService {
       return [];
     }
   }
+
+  /// Add a user listener to receive real-time presence updates
+  /// Returns the listener ID that can be used to remove the listener later
+  String addUserPresenceListener({
+    required Function(User user) onUserOnline,
+    required Function(User user) onUserOffline,
+  }) {
+    final listenerId = 'user_presence_${DateTime.now().millisecondsSinceEpoch}';
+
+    final listener = _UserPresenceListener(
+      onUserOnlineCallback: onUserOnline,
+      onUserOfflineCallback: onUserOffline,
+    );
+
+    CometChat.addUserListener(listenerId, listener);
+
+    return listenerId;
+  }
+
+  /// Remove a user presence listener
+  void removeUserPresenceListener(String listenerId) {
+    CometChat.removeUserListener(listenerId);
+    log("🗑️ Removed user presence listener: $listenerId");
+  }
+}
+
+/// Internal user presence listener implementation
+class _UserPresenceListener with UserListener {
+  final Function(User user) onUserOnlineCallback;
+  final Function(User user) onUserOfflineCallback;
+
+  _UserPresenceListener({
+    required this.onUserOnlineCallback,
+    required this.onUserOfflineCallback,
+  });
+
+  @override
+  void onUserOnline(User user) {
+    log("👤 User came online: ${user.name} (${user.uid})");
+    onUserOnlineCallback(user);
+  }
+
+  @override
+  void onUserOffline(User user) {
+    log("👤 User went offline: ${user.name} (${user.uid})");
+    onUserOfflineCallback(user);
+  }
 }

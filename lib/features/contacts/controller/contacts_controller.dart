@@ -9,6 +9,8 @@ class ContactsController extends GetxController {
   final filteredContacts = <Contact>[].obs;
   final searchQuery = ''.obs;
 
+  String? _userPresenceListenerId; // Store listener ID for cleanup
+
   ContactsController({
     CometChatService? cometChatService,
   }) : _cometChatService = cometChatService ?? Get.find<CometChatService>();
@@ -17,6 +19,60 @@ class ContactsController extends GetxController {
   void onInit() {
     super.onInit();
     loadContacts();
+    _setupPresenceListener();
+  }
+
+  @override
+  void onClose() {
+    _cleanupPresenceListener();
+    super.onClose();
+  }
+
+  // Setup real-time presence listener
+  void _setupPresenceListener() {
+    _userPresenceListenerId = _cometChatService.addUserPresenceListener(
+      onUserOnline: (user) {
+        _updateContactStatus(user.uid, isOnline: true);
+      },
+      onUserOffline: (user) {
+        _updateContactStatus(
+          user.uid,
+          isOnline: false,
+          lastSeen: user.lastActiveAt,
+        );
+      },
+    );
+  }
+
+  // Cleanup presence listener when controller is disposed
+  void _cleanupPresenceListener() {
+    if (_userPresenceListenerId != null) {
+      _cometChatService.removeUserPresenceListener(_userPresenceListenerId!);
+      _userPresenceListenerId = null;
+    }
+  }
+
+  // Update contact online status in real-time
+  void _updateContactStatus(
+    String userId, {
+    required bool isOnline,
+    DateTime? lastSeen,
+  }) {
+    // Update in main contacts list
+    final contactIndex = contacts.indexWhere((c) => c.id == userId);
+    if (contactIndex != -1) {
+      final updatedContact = contacts[contactIndex].copyWith(
+        online: isOnline,
+        lastSeen: lastSeen ?? contacts[contactIndex].lastSeen,
+      );
+      contacts[contactIndex] = updatedContact;
+
+      // Also update in filtered list if present
+      final filteredIndex = filteredContacts.indexWhere((c) => c.id == userId);
+      if (filteredIndex != -1) {
+        filteredContacts[filteredIndex] = updatedContact;
+      }
+    }
   }
 
   // Load the contacts/users from CometChat

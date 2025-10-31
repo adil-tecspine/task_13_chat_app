@@ -61,6 +61,18 @@ class CometChatRepository with MessageListener {
   }
 
   @override
+  void onMessagesRead(MessageReceipt messageReceipt) {
+    log("👁️ Message read receipt received for id: ${messageReceipt.messageId}");
+    _handleMessageReadReceipt(messageReceipt);
+  }
+
+  @override
+  void onMessagesReadByAll(MessageReceipt messageReceipt) {
+    log("👁️ Message read-by-all receipt received for id: ${messageReceipt.messageId}");
+    _handleMessageReadReceipt(messageReceipt);
+  }
+
+  @override
   void onMessageDeleted(BaseMessage message) {
     log("🗑️ Message deleted");
     _handleMessageDeleted(message);
@@ -101,6 +113,34 @@ class CometChatRepository with MessageListener {
           _updateStream(otherUserId);
         }
       }
+    }
+  }
+
+  /// Handle read receipts to update message read status in cache and streams
+  void _handleMessageReadReceipt(MessageReceipt messageReceipt) {
+    final int messageId = messageReceipt.messageId;
+    if (messageId == 0) {
+      return;
+    }
+
+    final Set<String> conversationsToRefresh = <String>{};
+
+    _messageCache.forEach((conversationId, messageList) {
+      final messageIndex = messageList.indexWhere((msg) => msg.id == messageId);
+      if (messageIndex != -1) {
+        final BaseMessage cachedMessage = messageList[messageIndex];
+        cachedMessage.readAt = messageReceipt.readAt ?? DateTime.now();
+        if (cachedMessage.deliveredAt == null &&
+            messageReceipt.deliveredAt != null) {
+          cachedMessage.deliveredAt = messageReceipt.deliveredAt;
+        }
+        messageList[messageIndex] = cachedMessage;
+        conversationsToRefresh.add(conversationId);
+      }
+    });
+
+    for (final conversationId in conversationsToRefresh) {
+      _updateStream(conversationId);
     }
   }
 
